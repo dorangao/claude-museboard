@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MuseBoard Control Panel</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
+
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">MUSEBOARD CONTROL PANEL</p>
+        <h1>Brief to prototype from one UI</h1>
+        <p>
+          Run either backend from a single form. CLI support remains unchanged, this is an additional trigger
+          surface for demos and customer-facing workflows.
+        </p>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Generation request</h2>
+          <form id="generator-form" autocomplete="off">
+            <label>
+              Project name
+              <input name="name" required placeholder="Orbital Coffee" />
+            </label>
+
+            <label>
+              Audience
+              <input name="audience" required placeholder="Remote workers" />
+            </label>
+
+            <label>
+              Tone
+              <input name="tone" required placeholder="Optimistic, crisp" />
+            </label>
+
+            <label>
+              CTA
+              <input name="cta" required placeholder="Start a free trial" />
+            </label>
+
+            <label>
+              Brief
+              <textarea
+                name="brief"
+                required
+                rows="5"
+                placeholder="A landing page for a coffee subscription that ships rotating single-origin beans and includes a brew guide."
+              ></textarea>
+            </label>
+
+            <label>
+              Model
+              <input name="model" value="claude-sonnet-4-5" />
+            </label>
+
+            <label>
+              Output folder (optional)
+              <input name="out" placeholder="orbital-demo" />
+            </label>
+
+            <label class="inline">
+              <input name="verbose" type="checkbox" />
+              Include verbose backend logs
+            </label>
+
+            <div class="actions">
+              <button id="run-typescript" type="button" class="btn btn-primary">Generate with TypeScript</button>
+              <button id="run-python" type="button" class="btn btn-secondary">Generate with Python</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card results" aria-live="polite">
+          <h2>Run output</h2>
+          <p id="status" class="status">Ready.</p>
+
+          <div class="result-block">
+            <h3>Backend</h3>
+            <p id="result-backend">-</p>
+          </div>
+
+          <div class="result-block">
+            <h3>Output directory</h3>
+            <code id="result-dir">-</code>
+          </div>
+
+          <div class="result-block">
+            <h3>Summary</h3>
+            <pre id="result-summary">-</pre>
+          </div>
+
+          <div class="result-block">
+            <h3>Logs</h3>
+            <pre id="result-logs">-</pre>
+          </div>
+
+          <div class="result-block">
+            <h3>Preview</h3>
+            <a id="result-preview-link" class="preview-link" href="#" target="_blank" rel="noreferrer">Open preview in new tab</a>
+            <iframe
+              id="result-preview-frame"
+              title="Generated prototype preview"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,2 @@
+anthropic>=0.75.0
+pytest>=8.3.0
